@@ -6,9 +6,9 @@ use std::time::Duration;
 use terminal_trx::{terminal, RawModeGuard};
 
 const QUERY_FG: &[u8] = b"\x1b]10;?";
-const FG_RESPONSE_PREFIX: &[u8] = b"\x1b]10;";
+pub(crate) const FG_RESPONSE_PREFIX: &[u8] = b"\x1b]10;";
 const QUERY_BG: &[u8] = b"\x1b]11;?";
-const BG_RESPONSE_PREFIX: &[u8] = b"\x1b]11;";
+pub(crate) const BG_RESPONSE_PREFIX: &[u8] = b"\x1b]11;";
 
 pub(crate) fn foreground_color(options: QueryOptions) -> Result<Color> {
     let quirks = terminal_quirks_from_env();
@@ -69,7 +69,7 @@ const DA1: &[u8] = b"\x1b[c";
 const ESC: u8 = 0x1b;
 const BEL: u8 = 0x07;
 
-fn parse_response(response: Vec<u8>, prefix: &[u8]) -> Result<Color> {
+pub(crate) fn parse_response(response: Vec<u8>, prefix: &[u8]) -> Result<Color> {
     response
         .strip_prefix(prefix)
         .and_then(|r| r.strip_suffix(ST).or(r.strip_suffix(&[BEL])))

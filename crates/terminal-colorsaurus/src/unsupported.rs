@@ -11,3 +11,11 @@ pub(crate) fn foreground_color(_options: QueryOptions) -> Result<Color> {
 pub(crate) fn background_color(_options: QueryOptions) -> Result<Color> {
     Err(Error::unsupported())
 }
+
+pub(crate) fn parse_bg_response(response: &str) -> Result<Color> {
+    Err(Error::unsupported())
+}
+
+pub(crate) fn parse_fg_response(response: &str) -> Result<Color> {
+    Err(Error::unsupported())
+}

@@ -180,6 +180,16 @@ pub fn background_color(options: QueryOptions) -> Result<Color> {
     imp::background_color(options)
 }
 
+/// Parses a string slice as an OSC11 (background) query response.
+pub fn parse_bg_response(response: &str) -> Result<Color> {
+    imp::parse_response(response.into(), imp::BG_RESPONSE_PREFIX)
+}
+
+/// Parses a string slice as an OSC10 (foreground) query response.
+pub fn parse_fg_response(response: &str) -> Result<Color> {
+    imp::parse_response(response.into(), imp::FG_RESPONSE_PREFIX)
+}
+
 #[cfg(test)]
 #[path = "theme_mode_tests.rs"]
 mod tests;
