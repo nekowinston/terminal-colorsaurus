@@ -77,7 +77,7 @@ fn parse_response(response: Vec<u8>, prefix: &[u8]) -> Result<Color> {
         .ok_or(Error::Parse(response))
 }
 
-fn xparsecolor(input: &[u8]) -> Option<Color> {
+pub fn xparsecolor(input: &[u8]) -> Option<Color> {
     let xterm_color::Color {
         red: r,
         green: g,

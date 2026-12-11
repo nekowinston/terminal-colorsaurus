@@ -48,7 +48,7 @@ cfg_if! {
     if #[cfg(all(any(unix, windows), not(terminal_colorsaurus_test_unsupported)))] {
         mod io;
         mod quirks;
-        mod xterm;
+        pub mod xterm;
         use xterm as imp;
     } else {
         mod unsupported;
